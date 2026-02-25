@@ -105,7 +105,26 @@ public class timeMethods {
 
         double aveB = runTimeB / repetitions;
         double stdB = Math.sqrt(runTimeB2 - repetitions * aveB * aveB)
-                      / (repetitions - 1);   
+                      / (repetitions - 1);
+        
+        // Output
+        System.out.println("\nStatistics");
+        System.out.println("----------------------------------------");
+
+        System.out.println("Linear Search Average:  "
+                + fiveD.format(aveL) + " ms");
+        System.out.println("Linear Search Std Dev:  "
+                + fourD.format(stdL));
+
+        System.out.println("Binary Search Average: "
+                + fiveD.format(aveB) + " ms");
+        System.out.println("Binary Search Std Dev: "
+                + fourD.format(stdB));
+
+        System.out.println("----------------------------------------");
+        System.out.println("n = " + n);
+        System.out.println("Repetitions = " + repetitions);
+
     }
     
     // Linear Search
@@ -141,6 +160,9 @@ public class timeMethods {
         }
 
         return -1;
+    }
+        
+     
   
     
         
