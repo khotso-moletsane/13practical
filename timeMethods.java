@@ -63,6 +63,44 @@ public class timeMethods {
         int repetitions = 30;
         Random rand = new Random();
         
+        // Linear Search timing
+        double runTimeL = 0;
+        double runTimeL2 = 0;
+
+        for (int r = 0; r < repetitions; r++) {
+
+            int key = rand.nextInt(32654) + 1;
+
+            long start = System.nanoTime();
+            linearSearch(array, key);
+            long finish = System.nanoTime();
+
+            double time = (finish - start) / 1_000_000.0; // ms
+
+            runTimeL += time;
+            runTimeL2 += time * time;
+        }
+
+        double aveL = runTimeL / repetitions;
+        double stdL = Math.sqrt(runTimeL2 - repetitions * aveL * aveL)
+                      / (repetitions - 1);
+        
+    }
+    
+    // LinearSearch
+    static int linearSearch(Node[] arr, int key) {
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i].key == key)
+                return i;
+        }
+
+        return -1;
+    }
+  
+
+        
         
         
 
