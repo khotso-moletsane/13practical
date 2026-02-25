@@ -75,7 +75,7 @@ public class timeMethods {
             linearSearch(array, key);
             long finish = System.nanoTime();
 
-            double time = (finish - start) / 1_000_000.0; // ms
+            double time = (finish - start) / 1_000_000.0;
 
             runTimeL += time;
             runTimeL2 += time * time;
@@ -85,9 +85,30 @@ public class timeMethods {
         double stdL = Math.sqrt(runTimeL2 - repetitions * aveL * aveL)
                       / (repetitions - 1);
         
+        // Binary Search timing
+        double runTimeB = 0;
+        double runTimeB2 = 0;
+
+        for (int r = 0; r < repetitions; r++) {
+
+            int key = rand.nextInt(32654) + 1;
+
+            long start = System.nanoTime();
+            binarySearch(array, key);
+            long finish = System.nanoTime();
+
+            double time = (finish - start) / 1_000_000.0;
+
+            runTimeB += time;
+            runTimeB2 += time * time;
+        }
+
+        double aveB = runTimeB / repetitions;
+        double stdB = Math.sqrt(runTimeB2 - repetitions * aveB * aveB)
+                      / (repetitions - 1);   
     }
     
-    // LinearSearch
+    // Linear Search
     static int linearSearch(Node[] arr, int key) {
 
         for (int i = 0; i < arr.length; i++) {
@@ -98,8 +119,30 @@ public class timeMethods {
 
         return -1;
     }
-  
+    
+    // Binary Search
+    static int binarySearch(Node[] arr, int key) {
 
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (arr[mid].key == key)
+                return mid;
+
+            else if (arr[mid].key < key)
+                low = mid + 1;
+
+            else
+                high = mid - 1;
+        }
+
+        return -1;
+  
+    
         
         
         
