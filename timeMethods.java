@@ -3,6 +3,7 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.text.DecimalFormat;
 
 public class timeMethods {
 
@@ -50,6 +51,19 @@ public class timeMethods {
             e.printStackTrace();
             return;
         }
+        
+        // Array Conversion
+        Node[] array = list.toArray(new Node[list.size()]);
+        int n = array.length;
+
+        DecimalFormat fiveD = new DecimalFormat("0.00000");
+        DecimalFormat fourD = new DecimalFormat("0.0000");
+
+        int repetitions = 30;
+        Random rand = new Random();
+        
+        
+        
 
  
 
