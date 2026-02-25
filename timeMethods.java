@@ -52,7 +52,7 @@ public class timeMethods {
             return;
         }
         
-        // Array Conversion
+        // ArrayList Conversion
         Node[] array = list.toArray(new Node[list.size()]);
         int n = array.length;
 
