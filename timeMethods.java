@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.text.DecimalFormat;
+import java.util.Random;
 
 public class timeMethods {
 
