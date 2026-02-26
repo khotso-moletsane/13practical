@@ -26,7 +26,7 @@ public class timeMethods {
         BufferedReader reader = null;
 
         try {
-            reader = new BufferedReader(new FileReader("ulysses.numbered"));
+            reader = new BufferedReader(new FileReader("ulysses-1.numbered"));
 
             String line;
 
